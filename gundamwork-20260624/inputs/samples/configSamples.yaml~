@@ -1,0 +1,16 @@
+# Sample Configuration
+
+sampleList:
+
+  ##########################
+  # FHC
+  ##########################
+
+  - name: "FHC #nu_{#mu}_like CC "
+    isEnabled: true
+    binning: "./inputs/samples/minerva_binning_simple.txt"
+    #selectionCutStr: "MasterAnaDev_vtx[3]>5991.0 && MasterAnaDev_vtx[3]<8339.0 && MasterAnaDev_minos_trk_eqp_qp > -0.2 && MasterAnaDev_minos_trk_eqp_qp < 0.2"
+    #selectionCutStr: "MasterAnaDev_minos_trk_eqp_qp > -0.2 && MasterAnaDev_minos_trk_eqp_qp < 0.2"
+    selectionCutStr: "true"
+    dataSets: [ "minerva" ]
+

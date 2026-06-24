@@ -1,0 +1,17 @@
+
+varDictionaries:
+  - name: "ReactionCode"
+    dictionary: "./inputs/output/dictionaries/ReactionCodesDict.yaml"
+
+histogramsDefinition:
+  - varToPlot: "Raw"
+
+  - varToPlot: "Raw"
+    splitVars: ["", "mode"]
+
+canvasParameters:
+  height: 700
+  width: 1200
+  nbXplots: 3
+  nbYplots: 2
+

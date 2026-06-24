@@ -1,0 +1,73 @@
+# ------------------------
+# Dataset definitions
+# ------------------------
+
+- name: "minerva"
+  isEnabled: true
+
+  showSelectedEventCount: true
+
+# Debug Options
+  devSingleThreadEventSelection: false
+  devSingleThreadEventLoaderAndIndexer: false
+
+  selectedDataEntry: "data-FD" # default
+  
+  model:
+
+    additionalLeavesStorage: 
+      - "mode"
+      - "isCC"
+      - "POTScaledWeight"
+
+    # common tree name where the data are stored in each file
+    tree: "MasterAnaDev"
+
+    # MC files
+    filePathList:
+
+      - "./files/MasterAnaDev_mc_AnaTuple_run00113270_Playlist_gudi.root"
+
+
+    # base weight
+    #nominalWeightFormula:
+      # - "((isCC!=0||isNC!=0)&&(SwapType==1))? POTScaledWeight : 0.0"
+      #- "(isCC!=0||isNC!=0)? POTScaledWeight : 0.0"
+      - "POTScaledWeight"
+
+  data:
+
+    - name: "data-FD"
+      tree: "MasterAnaDev"
+      filePathList:
+       - "/datalocal/minerva/MinervaTuplesP8/data/tinydata_me1N/MasterAnaDev_data_AnaTuple_run00020328_Playlist.root"
+    
+      #nominalWeightFormula:
+      #  - "POTScaledWeight"
+
+      # overrideLeafDict: # originalVarName, otherLeafName[optionalArrayIndex]
+      #   - { name: "Pmu",            expr: "LepMomZ" }
+      #   - { name: "CosThetamu",     expr: "LepNuAngle" }
+      #   - { name: "SelectedSample", expr: "isCC" }
+
+    - name: "pValueToys"
+
+      # copy pars from MC
+      fromMc: true
+      tree: "MasterAnaDev"
+
+        # toy files
+      filePathList:
+
+        - "/datalocal/minerva/MinervaTuplesP8/mc/tinymc_me1N/MasterAnaDev_mc_AnaTuple_run00113270_Playlist.root"
+
+
+      # base weight
+      #nominalWeightFormula:
+      #  - "(isCC!=0||isNC!=0)? POTScaledWeight : 0.0"
+      #  - "BeRPA_A_cvwgt"
+        
+      # additionalWeightFormula:
+      #   - "mode"
+      #   - "POTScaledWeight"
+      #   - "SwapType"
